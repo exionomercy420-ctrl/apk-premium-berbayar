@@ -1039,6 +1039,25 @@ footer#cara-order{padding-top:22px!important}
 }
 @media(prefers-reduced-motion:reduce){.card,.mobile-menu-toggle{transition:none!important}}
 
+
+/* NAVBAR CLEANUP: remove accidental escaped newline and refine alignment */
+.site-header{align-items:center!important}
+.site-header .brand-lockup{display:flex!important;align-items:center!important;text-decoration:none!important}
+.site-header .main-nav{align-items:center!important;justify-content:center!important}
+.site-header .main-nav a{white-space:nowrap!important;text-decoration:none!important}
+@media(min-width:761px){
+  .site-header{display:flex!important;gap:clamp(12px,2vw,28px)!important}
+  .site-header .main-nav{display:flex!important;flex:1 1 auto!important;gap:clamp(10px,1.8vw,24px)!important}
+  .site-header .header-cta{flex:0 0 auto!important}
+  .mobile-menu-toggle{display:none!important}
+}
+@media(max-width:760px){
+  .site-header{grid-template-columns:minmax(0,1fr) auto!important}
+  .site-header .brand-lockup{min-width:0!important}
+  .site-header .main-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .site-header .main-nav a{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+
 </style>
 </head>
 <body>
@@ -1066,7 +1085,8 @@ footer#cara-order{padding-top:22px!important}
 <div class="top-announcement"><span class="announcement-pulse"></span> PB STORE DIGITAL MARKETPLACE <span class="announcement-divider">/</span> Akses premium, proses praktis melalui admin</div>
 <header class="site-header">
   <a class="brand-lockup" href="#" aria-label="PB Store beranda"><img src="aset/logo.jpg" alt="PB Store" class="header-logo"><span><strong>PB STORE</strong><small>PREMIUM DIGITAL</small></span></a>
-  <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mainNavigation"><span class="menu-toggle-icon">☰</span><span class="menu-toggle-label">Menu</span></button>\n  <nav class="main-nav" id="mainNavigation" aria-label="Navigasi utama"><a href="#">Beranda</a><a href="#catalog">Katalog</a><a href="#cara-order">Cara Order</a><a href="#kontak">Kontak</a></nav>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mainNavigation"><span class="menu-toggle-icon">☰</span><span class="menu-toggle-label">Menu</span></button>
+  <nav class="main-nav" id="mainNavigation" aria-label="Navigasi utama"><a href="#">Beranda</a><a href="#catalog">Katalog</a><a href="#cara-order">Cara Order</a><a href="#kontak">Kontak</a></nav>
   <a class="header-cta" href="#catalog">Jelajahi katalog <span>↗</span></a>
 </header>
   
