@@ -1109,13 +1109,19 @@ footer#cara-order{padding-top:22px!important}
 .spotify-panel{width:min(350px,calc(100vw - 24px))!important;max-height:76vh;overflow:auto;top:72px!important;left:auto!important;right:14px!important;bottom:auto!important;transform:translateY(-6px)!important;padding:10px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:13px!important;background:#091321!important;box-shadow:0 12px 35px rgba(0,0,0,.35)!important;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease!important}
 .spotify-panel.show{opacity:1;pointer-events:auto;transform:translateY(0)!important}
 .spotify-panel.hide{opacity:0;pointer-events:none;transform:translateY(-6px)!important}
-.spotify-minimal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.spotify-minimal-head span{font-size:10px;font-weight:800;letter-spacing:1.3px;color:#a9c5df!important}
-.spotify-close{width:25px;height:25px;padding:0;border:0;border-radius:7px;background:transparent;color:#b9cce0!important;font-size:20px;line-height:1;cursor:pointer}
+.spotify-minimal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.spotify-minimal-head span{flex:1;font-size:10px;font-weight:800;letter-spacing:1.3px;color:#a9c5df!important}
+.spotify-close,.spotify-minimize{width:25px;height:25px;padding:0;border:0;border-radius:7px;background:transparent;color:#b9cce0!important;font-size:20px;line-height:1;cursor:pointer}
+.spotify-minimize{font-size:22px;color:#79caff!important}
+.spotify-panel.is-minimized{width:142px!important;max-height:44px!important;min-height:44px;overflow:hidden;padding:7px 9px!important;border-radius:12px!important;cursor:pointer}
+.spotify-panel.is-minimized .spotify-minimal-head{margin:0}
+.spotify-panel.is-minimized .spotify-minimize{display:none}
+.spotify-panel.is-minimized .spotify-close{font-size:18px}
+.spotify-panel.is-minimized .spotify-select,.spotify-panel.is-minimized .spotify-embed-wrap{display:none}
 .spotify-select{display:block;width:100%;height:32px;margin:0 0 8px;padding:0 9px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:#101e30;color:#eaf4ff;font-size:11px;outline:none}
 .spotify-embed-wrap{overflow:hidden;border-radius:8px;background:#121212;min-height:352px}
 .spotify-embed-wrap iframe{display:block;width:100%;height:352px;border:0}
-@media(max-width:600px){.spotify-panel{top:auto!important;right:8px!important;bottom:68px!important;left:8px!important;width:auto!important;max-height:74vh;padding:8px!important;border-radius:11px!important}.spotify-embed-wrap,.spotify-embed-wrap iframe{height:300px;min-height:300px}}
+@media(max-width:600px){.spotify-panel{top:auto!important;right:8px!important;bottom:68px!important;left:8px!important;width:auto!important;max-height:74vh;padding:8px!important;border-radius:11px!important}.spotify-panel.is-minimized{left:auto!important;right:12px!important;bottom:76px!important;width:142px!important;max-height:44px!important;min-height:44px}.spotify-embed-wrap,.spotify-embed-wrap iframe{height:300px;min-height:300px}}
 @media(prefers-reduced-motion:reduce){.spotify-panel{transition:none!important}}
 
 </style>
@@ -1182,6 +1188,7 @@ footer#cara-order{padding-top:22px!important}
 <!-- PB STORE MINIMAL SPOTIFY PANEL -->
 <section id="floatingPlayer" class="floating-player spotify-panel" aria-label="Spotify">
   <div class="spotify-minimal-head">
+    <button type="button" class="spotify-minimize" id="spotifyMinimize" aria-label="Minimalkan panel">−</button>
     <span>♫ MUSIC</span>
     <button type="button" class="spotify-close" id="spotifyClose" aria-label="Tutup">×</button>
   </div>
@@ -1608,10 +1615,14 @@ const floatingPlayer=document.getElementById("floatingPlayer");
 const spotifyEmbed=document.getElementById("spotifyEmbed");
 const spotifySelect=document.getElementById("spotifySelect");
 const spotifyClose=document.getElementById("spotifyClose");
-function openSpotifyPanel(){floatingPlayer.classList.add("show");floatingPlayer.classList.remove("hide");}
-function closeSpotifyPanel(){floatingPlayer.classList.remove("show");}
+const spotifyMinimize=document.getElementById("spotifyMinimize");
+function openSpotifyPanel(){floatingPlayer.classList.add("show");floatingPlayer.classList.remove("hide","is-minimized");}
+function minimizeSpotifyPanel(){floatingPlayer.classList.add("is-minimized");}
+function closeSpotifyPanel(){floatingPlayer.classList.remove("show","is-minimized","hide");}
 musicBtn.addEventListener("click",()=>floatingPlayer.classList.contains("show")?closeSpotifyPanel():openSpotifyPanel());
-spotifyClose.addEventListener("click",closeSpotifyPanel);
+spotifyClose.addEventListener("click",e=>{e.stopPropagation();closeSpotifyPanel();});
+spotifyMinimize.addEventListener("click",e=>{e.stopPropagation();minimizeSpotifyPanel();});
+floatingPlayer.addEventListener("click",e=>{if(floatingPlayer.classList.contains("is-minimized")&&!e.target.closest("#spotifyClose"))openSpotifyPanel();});
 spotifySelect.addEventListener("change",()=>{
   const selected=spotifySelect.value;
   spotifyEmbed.src="https://open.spotify.com/embed/"+selected+"?utm_source=generator&theme=0";
