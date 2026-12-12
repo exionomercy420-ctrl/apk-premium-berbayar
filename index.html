@@ -747,6 +747,67 @@ body{isolation:isolate}
 .card:before,.card:after,.value-item:after,.social-section:before{pointer-events:none!important}
 .music-btn,.fp-btn,.fp-seek,.card{pointer-events:auto}
 
+
+/* PB STORE WELCOME + ORDER EXPERIENCE - UI ONLY */
+.top-announcement{min-height:36px!important;background:linear-gradient(90deg,#071a30,#0b3154,#071a30)!important;color:#c5e8ff!important;letter-spacing:1px!important}
+.site-header{border-bottom-color:rgba(76,190,255,.28)!important}
+.main-nav a{position:relative!important;display:inline-flex;align-items:center;gap:7px;padding:10px 2px!important;color:#b7cce3!important;font-size:11px!important;letter-spacing:.35px}
+.main-nav a:before{content:"";width:5px;height:5px;border-radius:50%;background:#3dbdff;box-shadow:0 0 10px #159cff;opacity:.75}
+.main-nav a:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:4px;background:linear-gradient(90deg,#087bff,#58d7ff);transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.main-nav a:hover:after,.main-nav a:focus-visible:after{transform:scaleX(1)}
+.pb-hero{animation:pbWelcomeIn .7s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pbWelcomeIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero-kicker{display:inline-flex!important;align-items:center;gap:8px!important}
+.hero-copy h2{max-width:700px!important}
+.hero-copy h2 span{color:#58d5ff!important;text-shadow:0 0 24px rgba(56,182,255,.35)}
+.welcome-note{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:0 0 15px;padding:9px 13px;border:1px solid rgba(93,198,255,.2);border-radius:12px;background:rgba(3,18,34,.38);color:#c7eaff;font-size:10px;font-weight:700;letter-spacing:.35px}
+.welcome-note b{color:#65d3ff!important;font-size:15px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid rgba(89,192,255,.28);border-radius:12px;background:linear-gradient(110deg,#087bff,#159fe9);color:#fff!important;text-decoration:none;font-size:10px;font-weight:850;box-shadow:0 8px 22px rgba(8,123,255,.2);transition:transform .2s,filter .2s}
+.hero-action.secondary{background:rgba(3,18,34,.36);color:#c9eaff!important}
+.hero-action:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.info-panel{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;width:min(calc(100% - 48px),1160px);margin:26px auto 0;padding:24px;border:1px solid rgba(85,181,255,.2);border-radius:22px;background:linear-gradient(115deg,rgba(13,42,72,.94),rgba(6,22,41,.96));box-shadow:0 18px 42px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05);overflow:hidden}
+.info-panel:after{content:"";position:absolute;right:-45px;top:-75px;width:210px;height:210px;border:1px solid rgba(74,180,255,.12);border-radius:50%;box-shadow:0 0 0 25px rgba(74,180,255,.025),0 0 0 52px rgba(74,180,255,.018);pointer-events:none}
+.info-eyebrow,.order-eyebrow{display:block;margin-bottom:9px;color:#5fcaff;font-size:9px;font-weight:900;letter-spacing:2px}
+.info-panel h3,.order-heading h2{margin:0 0 9px;color:#f0f8ff;font-size:clamp(19px,2.5vw,27px);letter-spacing:-.5px}
+.info-panel p{margin:0;color:#a9bfd8!important;font-size:11px;line-height:1.85}
+.info-quote{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:17px 19px;border-left:2px solid #39baff;border-radius:0 13px 13px 0;background:rgba(3,17,32,.4);text-align:left}
+.info-quote strong{color:#dff4ff!important;font-size:13px;line-height:1.65}
+.info-quote small{margin-top:10px;color:#6eabd8;font-size:9px;letter-spacing:1.1px}
+.order-section{width:min(calc(100% - 48px),1160px);margin:38px auto 0;padding:28px;border:1px solid rgba(91,183,255,.2);border-radius:24px;background:linear-gradient(145deg,rgba(12,35,61,.96),rgba(5,19,36,.97));box-shadow:0 20px 48px rgba(0,0,0,.2);scroll-margin-top:120px}
+.order-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px;text-align:left}
+.order-heading p{max-width:470px;margin:0;color:#91abc8!important;font-size:10px;line-height:1.7}
+.order-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.order-step{position:relative;min-height:150px;padding:17px 15px;border:1px solid rgba(103,177,237,.15);border-radius:16px;background:linear-gradient(150deg,rgba(17,49,82,.9),rgba(7,25,46,.95));text-align:left;transition:transform .2s,border-color .2s}
+.order-step:hover{transform:translateY(-4px);border-color:rgba(67,190,255,.5)}
+.order-step .step-no{display:grid;place-items:center;width:30px;height:30px;margin-bottom:13px;border:1px solid rgba(83,195,255,.3);border-radius:10px;background:rgba(12,126,226,.17);color:#6bd1ff;font-size:11px;font-weight:900}
+.order-step strong{display:block;margin-bottom:7px;color:#e8f6ff!important;font-size:11px}
+.order-step p{margin:0;color:#8fa9c7!important;font-size:9px;line-height:1.75}
+.order-footnote{display:flex;align-items:flex-start;gap:11px;margin-top:17px;padding:14px 16px;border:1px solid rgba(81,184,255,.16);border-radius:13px;background:rgba(4,19,35,.55);text-align:left}
+.order-footnote b{color:#67ceff!important;font-size:15px}
+.order-footnote span{color:#a8bfd7!important;font-size:10px;line-height:1.7}
+.social-section#kontak{scroll-margin-top:120px;margin-top:30px!important;padding:28px!important}
+.contact-heading{margin:0 0 8px;color:#f0f8ff;font-size:clamp(20px,3vw,28px);font-weight:850;letter-spacing:-.6px}
+.contact-intro{max-width:600px;margin:0 auto 17px!important;color:#a6bdd7!important;font-size:11px;line-height:1.8}
+.social-links a{min-width:112px!important;transition:transform .18s,filter .18s}
+.social-links a:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.testimonial-link{display:inline-flex!important;align-items:center;gap:8px;margin-top:9px!important;padding:10px 17px!important;border:1px solid rgba(87,197,255,.3)!important;background:rgba(4,23,42,.72)!important;color:#bfeaff!important}
+footer#cara-order{padding-top:22px!important}
+@media(max-width:760px){
+ .info-panel{width:calc(100% - 26px);grid-template-columns:1fr;gap:14px;padding:18px;margin-top:15px}
+ .info-quote{padding:13px 15px}
+ .order-section{width:calc(100% - 26px);padding:19px 15px;margin-top:25px}
+ .order-heading{display:block}
+ .order-heading p{margin-top:8px}
+ .order-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .order-step{min-height:135px;padding:14px 12px}
+ .hero-actions{gap:8px;margin-top:16px}
+ .hero-action{min-height:39px;padding:0 12px;font-size:9px}
+ .social-section#kontak{padding:20px 14px!important}
+}
+@media(max-width:390px){.order-steps{grid-template-columns:1fr 1fr}.order-step{min-height:145px}.welcome-note{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.pb-hero{animation:none!important}.hero-action,.order-step,.social-links a{transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -762,9 +823,9 @@ body{isolation:isolate}
 <section class="pb-hero" aria-label="PB Store introduction">
   <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
   <div class="hero-copy">
-    <span class="hero-kicker"><span class="live-dot"></span> PREMIUM DIGITAL STORE</span>
+    <span class="hero-kicker"><span class="live-dot"></span> PREMIUM DIGITAL STORE</span><div class="welcome-note"><b>✦</b> SELAMAT DATANG DI PB STORE — TEMUKAN PREMIUM FAVORITMU</div>
     <h2>Upgrade pengalaman digitalmu<span>.</span></h2>
-    <p>Pilih aplikasi premium favorit, tentukan paket, lalu lanjutkan pemesanan langsung melalui WhatsApp.</p>
+    <p>Temukan layanan digital favoritmu dengan tampilan yang lebih praktis. Pilih paket, tentukan metode pembayaran, lalu lanjutkan konfirmasi pesanan langsung bersama admin melalui WhatsApp.</p><div class="hero-actions"><a class="hero-action" href="#catalog">Jelajahi aplikasi <span>↗</span></a><a class="hero-action secondary" href="#cara-order">Lihat cara order <span>→</span></a></div>
     <div class="hero-tags"><span>⚡ Proses via admin</span><span>🔒 Pilihan paket jelas</span><span>💬 Order WhatsApp</span></div>
   </div>
   <div class="hero-side">
@@ -866,6 +927,33 @@ body{isolation:isolate}
     <div class="card coming-soon-card" data-app="Kaspersky" data-coming-soon="true"><img src="https://cdn.simpleicons.org/kaspersky" alt="Kaspersky" loading="lazy"><p>Kaspersky</p><span class="coming-soon-badge">COMING SOON</span></div>
   </div>
 
+ 
+<section class="info-panel" aria-label="Informasi PB Store">
+  <div>
+    <span class="info-eyebrow">A LITTLE NOTE FROM PB STORE</span>
+    <h3>Premium digital, lebih praktis.</h3>
+    <p>Temukan aplikasi favoritmu, cek pilihan paket yang tersedia, lalu ngobrol langsung dengan admin sebelum menyelesaikan pesanan. Semua pemesanan diproses secara manual melalui WhatsApp agar detail order bisa dikonfirmasi terlebih dahulu.</p>
+  </div>
+  <div class="info-quote">
+    <strong>“Pilih yang kamu butuhkan. Baca detail paketnya. Konfirmasi dulu sebelum transaksi.”</strong>
+    <small>SMART ORDER • CLEAR INFORMATION</small>
+  </div>
+</section>
+
+<section class="order-section" id="cara-order" aria-label="Cara order PB Store">
+  <div class="order-heading">
+    <div><span class="order-eyebrow">SIMPLE ORDER GUIDE</span><h2>Pesan dalam 4 langkah</h2></div>
+    <p>Ikuti alur berikut supaya pilihan paket dan metode pembayaran tidak tertukar.</p>
+  </div>
+  <div class="order-steps">
+    <article class="order-step"><span class="step-no">01</span><strong>Pilih aplikasi</strong><p>Cari aplikasi premium yang kamu inginkan di katalog PB Store.</p></article>
+    <article class="order-step"><span class="step-no">02</span><strong>Pilih paket</strong><p>Tekan salah satu paket, lalu perhatikan durasi dan keterangannya.</p></article>
+    <article class="order-step"><span class="step-no">03</span><strong>Pilih pembayaran</strong><p>Pilih metode pembayaran yang tersedia pada panel pemesanan.</p></article>
+    <article class="order-step"><span class="step-no">04</span><strong>Konfirmasi via WhatsApp</strong><p>Tekan tombol reservasi. Detail pesanan akan dikirim ke admin untuk konfirmasi.</p></article>
+  </div>
+  <div class="order-footnote"><b>!</b><span><strong>Catatan sebelum order:</strong> tanyakan ketersediaan stok dan konfirmasi harga kepada admin terlebih dahulu. Lakukan pembayaran setelah mendapat arahan dan detail pesanan dari admin.</span></div>
+</section>
+
   <!-- Modal / Popup -->
   <div id="popup" class="modal" aria-hidden="true">
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
@@ -897,8 +985,8 @@ body{isolation:isolate}
   </div>
 
   <!-- Social -->
-  <div class="social-section">
-    <div class="social-caption">Jika ada yang ingin di tanyakan klik aja tombol di bawah, garansi hanya berlaku untuk kondisi tertentu di saat penyerahan akun akan di tambahkan keterangan </div>
+  <div class="social-section" id="kontak">
+    <span class="info-eyebrow">CONNECT WITH PB STORE</span><h2 class="contact-heading">Butuh bantuan atau mau tanya?</h2><div class="contact-intro">Hubungi admin melalui kanal resmi di bawah untuk cek stok, detail paket, dan konfirmasi pesanan. Kamu juga bisa melihat pengalaman pembeli di halaman testimoni.</div>
     <div class="social-links">
       <a href="https://t.me/petirbirustore" target="_blank" rel="noopener">Telegram</a>
       <a href="https://www.instagram.com/petirbirustore?igsh=ajExN3hsN2R4a3Vi" target="_blank" rel="noopener">Instagram</a>
@@ -906,11 +994,11 @@ body{isolation:isolate}
     </div>
 
     <div class="social-links" style="margin-top:6px;">
-      <a href="https://t.me/proofpetirbiru" target="_blank" rel="noopener">📸 Testimoni</a>
+      <a class="testimonial-link" href="https://t.me/proofpetirbiru" target="_blank" rel="noopener">▣ Lihat testimoni pelanggan</a>
     </div>
   </div>
 
-  <footer id="cara-order">©pbstore all not copyrighted</footer>
+  <footer>© PB STORE · PREMIUM DIGITAL MARKETPLACE</footer>
 
   <script>
     // elemen
