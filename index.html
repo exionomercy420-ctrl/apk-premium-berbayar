@@ -1622,6 +1622,16 @@ spotifyTabs.forEach(tab=>tab.addEventListener("click",()=>{
   spotifyEmbed.src="https://open.spotify.com/embed/"+kind+"/"+id+"?utm_source=generator&theme=0";
   spotifyEmbed.title="Spotify "+tab.textContent.trim()+" PB Store";
 }));
+/* Welcome popup actions */
+const welcomeOverlay=document.getElementById("welcomeOverlay");
+const welcomePlay=document.getElementById("welcomePlay");
+const welcomeExplore=document.getElementById("welcomeExplore");
+function closeWelcome(){welcomeOverlay.classList.add("is-hidden");}
+welcomeExplore.addEventListener("click",closeWelcome);
+welcomePlay.addEventListener("click",()=>{closeWelcome();openSpotifyPanel();});
+welcomeOverlay.addEventListener("click",event=>{if(event.target===welcomeOverlay)closeWelcome();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!welcomeOverlay.classList.contains("is-hidden"))closeWelcome();});
+
 // === AUTO HIDE PLAYER SAAT SCROLL ===
 let lastScrollY = window.scrollY;
 
