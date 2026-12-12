@@ -1186,22 +1186,19 @@ footer#cara-order{padding-top:22px!important}
 </div>
 
 <!-- PB STORE MINIMAL SPOTIFY PANEL -->
-<section id="floatingPlayer" class="floating-player spotify-panel" aria-label="Spotify">
+<section id="floatingPlayer" class="floating-player spotify-panel" aria-label="YouTube Music">
   <div class="spotify-minimal-head">
     <button type="button" class="spotify-minimize" id="spotifyMinimize" aria-label="Minimalkan panel">−</button>
     <span>♫ MUSIC</span>
     <button type="button" class="spotify-close" id="spotifyClose" aria-label="Tutup">×</button>
   </div>
-  <select id="spotifySelect" class="spotify-select" aria-label="Pilih musik">
-    <option value="album/7aVGqgxnftljOjXloxNodv">Bernadya Deluxe</option>
-    <option value="album/5DCtxBnBnAOhzScagNmDQz">Semoga Hanya di Mimpi</option>
-    <option value="album/5agEAxt8vks5Xk0NfEbI5D">Sialnya...</option>
-    <option value="album/5K8xqV7MCe3UIfedVAlZSe">Terlintas EP</option>
-    <option value="artist/20zafXaLhm5IcXnSU93rNn">Nadin Amizah</option>
-    <option value="artist/51kyrUsAVqUBcoDEMFkX12">Hindia</option>
+  <select id="spotifySelect" class="spotify-select" aria-label="Pilih artis musik">
+    <option value="UUY1bGdpom5tXC9M8-Ahu8dQ">Bernadya</option>
+    <option value="UUrorPql9QrqeSBNFNckfEcw">Nadin Amizah</option>
+    <option value="UUnPGfZPlI2jAJFnU4Lo2lxw">Hindia</option>
   </select>
   <div class="spotify-embed-wrap">
-    <iframe id="spotifyEmbed" title="Spotify music player" src="https://open.spotify.com/embed/album/7aVGqgxnftljOjXloxNodv?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <iframe id="spotifyEmbed" title="YouTube Music player" src="https://www.youtube.com/embed/videoseries?list=UUY1bGdpom5tXC9M8-Ahu8dQ&rel=0" width="100%" height="352" frameborder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
   </div>
 </section>
 
@@ -1625,8 +1622,8 @@ spotifyMinimize.addEventListener("click",e=>{e.stopPropagation();minimizeSpotify
 floatingPlayer.addEventListener("click",e=>{if(floatingPlayer.classList.contains("is-minimized")&&!e.target.closest("#spotifyClose"))openSpotifyPanel();});
 spotifySelect.addEventListener("change",()=>{
   const selected=spotifySelect.value;
-  spotifyEmbed.src="https://open.spotify.com/embed/"+selected+"?utm_source=generator&theme=0";
-  spotifyEmbed.title="Spotify "+spotifySelect.options[spotifySelect.selectedIndex].text+" PB Store";
+  spotifyEmbed.src="https://www.youtube.com/embed/videoseries?list="+selected+"&rel=0";
+  spotifyEmbed.title="YouTube Music "+spotifySelect.options[spotifySelect.selectedIndex].text+" PB Store";
 });
 /* Welcome popup actions */
 const welcomeOverlay=document.getElementById("welcomeOverlay");
