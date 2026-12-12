@@ -842,12 +842,56 @@ footer#cara-order{padding-top:22px!important}
 }
 @media(max-width:380px){.header-cta{font-size:0!important;gap:0;padding:10px!important}.header-cta span{font-size:18px}.main-nav a{font-size:8px!important}}
 
+  
+/* First-visit welcome overlay */
+.welcome-overlay{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,8,18,.82);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+.welcome-overlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-dialog{position:relative;width:min(100%,470px);padding:34px 30px 27px;border:1px solid rgba(83,184,255,.38);border-radius:25px;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% -10%,rgba(19,139,255,.24),transparent 55%),linear-gradient(145deg,#102b49,#071426 72%);box-shadow:0 28px 90px rgba(0,0,0,.55),0 0 42px rgba(20,139,255,.14),inset 0 1px rgba(255,255,255,.08);transform:translateY(0);animation:welcomeRise .45s cubic-bezier(.2,.8,.2,1)}
+.welcome-dialog:before{content:"";position:absolute;inset:9px;border:1px solid rgba(104,190,255,.1);border-radius:18px;pointer-events:none}
+.welcome-spark{display:inline-flex;width:62px;height:62px;align-items:center;justify-content:center;margin-bottom:17px;border-radius:19px;border:1px solid rgba(92,194,255,.4);background:linear-gradient(145deg,rgba(11,131,255,.3),rgba(16,48,78,.8));color:#8bdcff;font-size:29px;box-shadow:0 0 30px rgba(0,137,255,.18)}
+.welcome-dialog .welcome-label{display:block;margin-bottom:10px;color:#68caff;font-size:9px;font-weight:900;letter-spacing:2.8px}
+.welcome-dialog h2{margin:0 0 11px;color:#f4faff;font-size:clamp(23px,5vw,31px);letter-spacing:-.8px;line-height:1.15}
+.welcome-dialog h2 span{color:#54c3ff}
+.welcome-dialog p{max-width:360px;margin:0 auto;color:#b5c8dc;font-size:12px;line-height:1.8}
+.welcome-music-hint{display:flex;align-items:center;gap:12px;margin:22px 0 19px;padding:13px 15px;border:1px solid rgba(82,180,255,.2);border-radius:14px;background:rgba(5,20,37,.65);text-align:left}
+.welcome-music-hint .hint-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:rgba(16,137,255,.16);font-size:18px}
+.welcome-music-hint strong{display:block;color:#e8f5ff;font-size:11px;margin-bottom:3px}
+.welcome-music-hint small{display:block;color:#91abc5;font-size:9px;line-height:1.5}
+.welcome-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.welcome-actions button{min-height:45px;border-radius:12px;font:800 11px inherit;cursor:pointer;transition:transform .2s,filter .2s}
+.welcome-play{border:1px solid rgba(111,206,255,.45);background:linear-gradient(110deg,#087bff,#16a7ed);color:white;box-shadow:0 8px 22px rgba(0,123,255,.2)}
+.welcome-skip{border:1px solid rgba(135,176,215,.2);background:rgba(255,255,255,.045);color:#c1d4e8}
+.welcome-actions button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.welcome-foot{display:block;margin-top:15px;color:#6f89a4;font-size:9px}
+@keyframes welcomeRise{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:430px){.welcome-dialog{padding:28px 19px 22px;border-radius:21px}.welcome-music-hint{margin:18px 0 16px}}
+@media(prefers-reduced-motion:reduce){.welcome-dialog{animation:none}.welcome-overlay{transition:none}}
+
   </style>
 </head>
 <body>
 <div class="storm-layer" aria-hidden="true"><span class="storm-bolt bolt-a"></span><span class="storm-bolt bolt-b"></span><span class="storm-bolt bolt-c"></span></div>
 
-  <div class="top-announcement"><span class="announcement-pulse"></span> PB STORE DIGITAL MARKETPLACE <span class="announcement-divider">/</span> Akses premium, proses praktis melalui admin</div>
+  
+<div class="welcome-overlay" id="welcomeOverlay" role="presentation">
+  <section class="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-spark" aria-hidden="true">⚡</div>
+    <span class="welcome-label">WELCOME TO PB STORE</span>
+    <h2 id="welcomeTitle">Selamat datang di <span>PB Store!</span></h2>
+    <p>Tempat cari aplikasi premium favoritmu. Jelajahi katalog, cek pilihan paket, lalu pesan langsung melalui admin.</p>
+    <div class="welcome-music-hint">
+      <span class="hint-icon">♫</span>
+      <span><strong>Biar makin nyaman, nyalakan musiknya.</strong><small>Pilih lagu favorit saat masuk. Musik hanya diputar setelah kamu menekan tombol.</small></span>
+    </div>
+    <div class="welcome-actions">
+      <button type="button" class="welcome-play" id="welcomePlay">♫ Putar musik</button>
+      <button type="button" class="welcome-skip" id="welcomeExplore">Jelajahi dulu</button>
+    </div>
+    <small class="welcome-foot">Musik bisa diatur atau dihentikan kapan saja.</small>
+  </section>
+</div>
+
+<div class="top-announcement"><span class="announcement-pulse"></span> PB STORE DIGITAL MARKETPLACE <span class="announcement-divider">/</span> Akses premium, proses praktis melalui admin</div>
 <header class="site-header">
   <a class="brand-lockup" href="#" aria-label="PB Store beranda"><img src="aset/logo.jpg" alt="PB Store" class="header-logo"><span><strong>PB STORE</strong><small>PREMIUM DIGITAL</small></span></a>
   <nav class="main-nav" aria-label="Navigasi utama"><a href="#">Beranda</a><a href="#catalog">Katalog</a><a href="#cara-order">Cara Order</a><a href="#kontak">Kontak</a></nav>
@@ -1398,6 +1442,25 @@ seekBar.addEventListener("input", () => {
 audio.addEventListener("ended", () => {
   loadTrack(indexTrack + 1);
   playTrack();
+});
+
+
+/* Welcome on every fresh page visit */
+const welcomeOverlay = document.getElementById("welcomeOverlay");
+const welcomePlay = document.getElementById("welcomePlay");
+const welcomeExplore = document.getElementById("welcomeExplore");
+function closeWelcome(){welcomeOverlay.classList.add("is-hidden");}
+welcomeExplore.addEventListener("click", closeWelcome);
+welcomePlay.addEventListener("click", () => {
+  closeWelcome();
+  floatingPlayer.classList.add("show");
+  playTrack();
+});
+welcomeOverlay.addEventListener("click", event => {
+  if(event.target === welcomeOverlay) closeWelcome();
+});
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape" && !welcomeOverlay.classList.contains("is-hidden")) closeWelcome();
 });
 
 // === AUTO HIDE PLAYER SAAT SCROLL ===
