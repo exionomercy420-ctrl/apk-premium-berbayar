@@ -1104,6 +1104,20 @@ footer#cara-order{padding-top:22px!important}
 }
 @media(prefers-reduced-motion:reduce){.fp-btn,.floating-player{transition:none!important}}
 
+
+/* SPOTIFY EMBED MUSIC PANEL */
+.spotify-panel{width:min(440px,calc(100vw - 28px))!important;max-height:min(78vh,690px);overflow:auto;top:76px!important;left:auto!important;right:18px!important;bottom:auto!important;transform:translateY(-16px)!important;padding:16px!important;border:1px solid rgba(56,182,255,.28)!important;border-radius:22px!important;background:linear-gradient(155deg,rgba(12,32,57,.98),rgba(5,17,33,.98))!important;box-shadow:0 24px 65px rgba(0,0,0,.5),0 0 35px rgba(8,123,255,.12)!important;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease!important}
+.spotify-panel.show{opacity:1;pointer-events:auto;transform:translateY(0)!important}
+.spotify-panel.hide{opacity:0;pointer-events:none;transform:translateY(-12px)!important}
+.spotify-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;text-align:left}
+.spotify-brand-mark{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#087bff,#38b6ff);color:#041426;font-size:25px;font-weight:900;box-shadow:0 7px 20px rgba(8,123,255,.25)}
+.spotify-heading{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.spotify-heading span{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#62c5ff!important}.spotify-heading strong{font-size:17px;color:#f2f8ff!important}.spotify-heading small{font-size:10px;color:#91a8c4!important}
+.spotify-close{width:32px;height:32px;border:1px solid rgba(150,190,230,.18);border-radius:10px;background:rgba(255,255,255,.06);color:#dceeff!important;font-size:22px;cursor:pointer}
+.spotify-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:thin}.spotify-tab{flex:0 0 auto;padding:8px 11px;border:1px solid rgba(133,174,220,.18);border-radius:999px;background:rgba(255,255,255,.045);color:#bfd2e8!important;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.spotify-tab.active{border-color:rgba(56,182,255,.6);background:rgba(8,123,255,.2);color:#fff!important;box-shadow:0 0 0 2px rgba(56,182,255,.08)}
+.spotify-embed-wrap{overflow:hidden;border-radius:14px;background:#121212;min-height:352px}.spotify-embed-wrap iframe{display:block;width:100%;border:0;border-radius:14px}.spotify-panel-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px 0;font-size:10px;color:#91a8c4!important}.spotify-panel-foot a{color:#72caff!important;text-decoration:none;font-weight:700;white-space:nowrap}
+@media(max-width:600px){.spotify-panel{top:auto!important;right:10px!important;bottom:76px!important;left:10px!important;width:auto!important;max-height:76vh;padding:13px!important;border-radius:19px!important}.spotify-heading strong{font-size:16px}.spotify-embed-wrap{min-height:300px}.spotify-embed-wrap iframe{height:300px}.spotify-panel-foot{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.spotify-panel{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1118,10 +1132,10 @@ footer#cara-order{padding-top:22px!important}
     <p>Tempat cari aplikasi premium favoritmu. Jelajahi katalog, cek pilihan paket, lalu pesan langsung melalui admin.</p>
     <div class="welcome-music-hint">
       <span class="hint-icon">♫</span>
-      <span><strong>Biar makin nyaman, nyalakan musiknya.</strong><small>Pilih lagu favorit saat masuk. Musik hanya diputar setelah kamu menekan tombol.</small></span>
+      <span><strong>Temani jelajahmu dengan musik.</strong><small>Pilih album dan tekan Play langsung di pemutar Spotify.</small></span>
     </div>
     <div class="welcome-actions">
-      <button type="button" class="welcome-play" id="welcomePlay">♫ Putar musik</button>
+      <button type="button" class="welcome-play" id="welcomePlay">♫ Buka playlist Spotify</button>
       <button type="button" class="welcome-skip" id="welcomeExplore">Jelajahi dulu</button>
     </div>
     <small class="welcome-foot">Musik bisa diatur atau dihentikan kapan saja.</small>
@@ -1165,34 +1179,26 @@ footer#cara-order{padding-top:22px!important}
   </div>
 </div>
 
-<!-- FLOATING PLAYER -->
-<div id="floatingPlayer" class="floating-player" aria-label="Pemutar musik PB Store">
-  <div class="music-player-top">
-    <div class="music-artwork" aria-hidden="true">
-      <span class="artwork-core">PB</span>
-      <span class="artwork-ring ring-one"></span><span class="artwork-ring ring-two"></span>
-    </div>
-    <div class="music-track-info">
-      <span class="music-eyebrow"><i></i> PB STORE MUSIC</span>
-      <div class="fp-title" id="trackTitle">Loading...</div>
-      <span class="music-subtitle">Your listening session</span>
-    </div>
-    <span class="music-live-mark" aria-hidden="true">♫</span>
+<!-- PB STORE SPOTIFY MUSIC PANEL -->
+<section id="floatingPlayer" class="floating-player spotify-panel" aria-label="Playlist Spotify PB Store">
+  <div class="spotify-panel-head">
+    <div class="spotify-brand-mark">♫</div>
+    <div class="spotify-heading"><span>PB STORE MUSIC</span><strong>Senja &amp; Cerita</strong><small>Indonesian indie pop • mellow • acoustic</small></div>
+    <button type="button" class="spotify-close" id="spotifyClose" aria-label="Tutup pemutar">×</button>
   </div>
-  <div class="music-progress-wrap">
-    <input type="range" id="seekBar" class="fp-seek" value="0" min="0" max="100" aria-label="Posisi lagu">
-    <div class="music-progress-labels"><span>NOW PLAYING</span><span>PB • PREMIUM SOUND</span></div>
+  <div class="spotify-tabs" role="tablist" aria-label="Pilih playlist">
+    <button type="button" class="spotify-tab active" data-spotify-id="7aVGqgxnftljOjXloxNodv" data-spotify-type="album">Bernadya Deluxe</button>
+    <button type="button" class="spotify-tab" data-spotify-id="5DCtxBnBnAOhzScagNmDQz" data-spotify-type="album">Semoga Hanya di Mimpi</button>
+    <button type="button" class="spotify-tab" data-spotify-id="5agEAxt8vks5Xk0NfEbI5D" data-spotify-type="album">Sialnya...</button>
+    <button type="button" class="spotify-tab" data-spotify-id="5K8xqV7MCe3UIfedVAlZSe" data-spotify-type="album">Terlintas EP</button>
+    <button type="button" class="spotify-tab" data-spotify-id="20zafXaLhm5IcXnSU93rNn" data-spotify-type="artist">Nadin Amizah</button>
+    <button type="button" class="spotify-tab" data-spotify-id="51kyrUsAVqUBcoDEMFkX12" data-spotify-type="artist">Hindia</button>
   </div>
-  <div class="fp-inner">
-    <button id="prevBtn" class="fp-btn" type="button" aria-label="Lagu sebelumnya" title="Sebelumnya">|◀</button>
-    <button id="playPauseBtn" class="fp-btn music-main-control" type="button" aria-label="Putar atau jeda" title="Putar atau jeda">▶</button>
-    <button id="nextBtn" class="fp-btn" type="button" aria-label="Lagu berikutnya" title="Berikutnya">▶|</button>
-    <span class="music-control-divider"></span>
-    <button id="muteBtn" class="fp-btn music-volume-control" type="button" aria-label="Bisukan suara" title="Bisukan suara">♪</button>
+  <div class="spotify-embed-wrap">
+    <iframe id="spotifyEmbed" title="Pemutar musik Spotify PB Store" src="https://open.spotify.com/embed/album/7aVGqgxnftljOjXloxNodv?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </div>
-</div>
-
-<audio id="audioPlayer"></audio>
+  <div class="spotify-panel-foot"><span>♫ Musik diputar melalui Spotify</span><a href="https://open.spotify.com/artist/47z98pKd71yIbgXwe9LPVC" target="_blank" rel="noopener">Buka profil Bernadya ↗</a></div>
+</section>
 
   <section class="catalog-heading" id="catalog">
     <div><span class="section-kicker">EXPLORE CATALOG</span><h2>Pilih aplikasi favoritmu</h2><p>Temukan layanan yang kamu butuhkan.</p></div>
@@ -1598,121 +1604,33 @@ searchInput.addEventListener("keyup", function () {
     }
   });
 });
-// === FLOATING MUSIC PLAYER ===
-const musicBtn = document.getElementById("musicBtn");
-const floatingPlayer = document.getElementById("floatingPlayer");
-
-const playPauseBtn = document.getElementById("playPauseBtn");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const muteBtn = document.getElementById("muteBtn");
-const audio = document.getElementById("audioPlayer");
-const trackTitle = document.getElementById("trackTitle");
-const seekBar = document.getElementById("seekBar");
-
-// Playlist musik
-const PLAYLIST = [
-  { url: "https://files.catbox.moe/wj8cf4.mp3", title: "Ini berlebihan" },
-  { url: "https://files.catbox.moe/6n6ngh.mp3", title: "Bertaut" },
-  { url: "https://files.catbox.moe/li3gfa.mp3", title: "Rayuan Perempuan Gila" },
-  { url: "https://files.catbox.moe/6prw70.mp3", title: "Halu" },
-  { url: "https://files.catbox.moe/9iu8t7.mp3", title: "Terpikat Senyummu" },
-  { url: "https://files.catbox.moe/iwrdct.mp3", title: "Berisik" },
-  { url: "https://files.catbox.moe/9t1mfq.mp3", title: "Sedia Aku Sebelum Hujan" },
-  { url: "https://files.catbox.moe/8mnmsr.mp3", title: "Satu Bulan"},
-];
-
-let indexTrack = 0;
-let isPlaying = false;
-
-// buka/tutup player
-musicBtn.addEventListener("click", () => {
-  floatingPlayer.classList.toggle("show");
-});
-
-// Ambil nama file saja dari URL
-function extractName(url) {
-  return decodeURIComponent(url.split("/").pop());
-}
-
-// load lagu
-function loadTrack(i) {
-  indexTrack = (i + PLAYLIST.length) % PLAYLIST.length;
-  // ambil link musik
-  audio.src = PLAYLIST[indexTrack].url;
-  // ambil judul musik custom
-  trackTitle.textContent = PLAYLIST[indexTrack].title;
-  // reset progress bar
-  seekBar.value = 0;
-}
-// play
-function playTrack() {
-  if (!audio.src) loadTrack(0);
-  audio.play();
-  isPlaying = true;
-  playPauseBtn.textContent = "⏸️";
-}
-
-// pause
-function pauseTrack() {
-  audio.pause();
-  isPlaying = false;
-  playPauseBtn.textContent = "▶️";
-}
-
-playPauseBtn.addEventListener("click", () => {
-  isPlaying ? pauseTrack() : playTrack();
-});
-
-nextBtn.addEventListener("click", () => {
-  loadTrack(indexTrack + 1);
-  if (isPlaying) playTrack();
-});
-
-prevBtn.addEventListener("click", () => {
-  loadTrack(indexTrack - 1);
-  if (isPlaying) playTrack();
-});
-
-muteBtn.addEventListener("click", () => {
-  audio.muted = !audio.muted;
-  muteBtn.textContent = audio.muted ? "🔇" : "🔈";
-});
-
-// progress bar berjalan otomatis
-audio.addEventListener("timeupdate", () => {
-  seekBar.value = (audio.currentTime / audio.duration) * 100;
-});
-
-// drag progress bar
-seekBar.addEventListener("input", () => {
-  audio.currentTime = (seekBar.value / 100) * audio.duration;
-});
-
-// auto next saat lagu selesai
-audio.addEventListener("ended", () => {
-  loadTrack(indexTrack + 1);
-  playTrack();
-});
-
-
-/* Welcome on every fresh page visit */
-const welcomeOverlay = document.getElementById("welcomeOverlay");
-const welcomePlay = document.getElementById("welcomePlay");
-const welcomeExplore = document.getElementById("welcomeExplore");
+// === SPOTIFY EMBED PLAYER ===
+const musicBtn=document.getElementById("musicBtn");
+const floatingPlayer=document.getElementById("floatingPlayer");
+const spotifyEmbed=document.getElementById("spotifyEmbed");
+const spotifyTabs=document.querySelectorAll(".spotify-tab");
+const spotifyClose=document.getElementById("spotifyClose");
+function openSpotifyPanel(){floatingPlayer.classList.add("show");floatingPlayer.classList.remove("hide");}
+function closeSpotifyPanel(){floatingPlayer.classList.remove("show");}
+musicBtn.addEventListener("click",()=>floatingPlayer.classList.contains("show")?closeSpotifyPanel():openSpotifyPanel());
+spotifyClose.addEventListener("click",closeSpotifyPanel);
+spotifyTabs.forEach(tab=>tab.addEventListener("click",()=>{
+  spotifyTabs.forEach(item=>item.classList.remove("active"));
+  tab.classList.add("active");
+  const kind=tab.dataset.spotifyType||"album";
+  const id=tab.dataset.spotifyId;
+  spotifyEmbed.src="https://open.spotify.com/embed/"+kind+"/"+id+"?utm_source=generator&theme=0";
+  spotifyEmbed.title="Spotify "+tab.textContent.trim()+" PB Store";
+}));
+/* Welcome popup actions */
+const welcomeOverlay=document.getElementById("welcomeOverlay");
+const welcomePlay=document.getElementById("welcomePlay");
+const welcomeExplore=document.getElementById("welcomeExplore");
 function closeWelcome(){welcomeOverlay.classList.add("is-hidden");}
-welcomeExplore.addEventListener("click", closeWelcome);
-welcomePlay.addEventListener("click", () => {
-  closeWelcome();
-  floatingPlayer.classList.add("show");
-  playTrack();
-});
-welcomeOverlay.addEventListener("click", event => {
-  if(event.target === welcomeOverlay) closeWelcome();
-});
-document.addEventListener("keydown", event => {
-  if(event.key === "Escape" && !welcomeOverlay.classList.contains("is-hidden")) closeWelcome();
-});
+welcomeExplore.addEventListener("click",closeWelcome);
+welcomePlay.addEventListener("click",()=>{closeWelcome();openSpotifyPanel();});
+welcomeOverlay.addEventListener("click",event=>{if(event.target===welcomeOverlay)closeWelcome();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!welcomeOverlay.classList.contains("is-hidden"))closeWelcome();});
 
 // === AUTO HIDE PLAYER SAAT SCROLL ===
 let lastScrollY = window.scrollY;
@@ -1727,9 +1645,6 @@ window.addEventListener("scroll", () => {
   }
   lastScrollY = window.scrollY;
 });
-
-// load pertama
-loadTrack(0);
 
 /* Mobile navigation toggle */
 const mobileMenuToggle=document.getElementById("mobileMenuToggle");
