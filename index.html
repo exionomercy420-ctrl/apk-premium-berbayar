@@ -701,8 +701,7 @@ footer{padding:18px 12px 35px!important}
   
 /* PB STORE V5 - layered electric storm atmosphere; visual-only */
 body{isolation:isolate}
-body>*:not(.storm-layer){position:relative;z-index:1}
-.storm-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.storm-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
 .storm-layer:before{content:"";position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(67,166,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(67,166,255,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
 .storm-layer:after{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 4% 24%,rgba(0,116,255,.14),transparent 24%),radial-gradient(ellipse at 94% 66%,rgba(0,190,255,.12),transparent 26%);animation:storm-drift 16s ease-in-out infinite alternate}
 .storm-bolt{position:absolute;display:block;width:90px;height:230px;opacity:0;filter:drop-shadow(0 0 5px #69d7ff) drop-shadow(0 0 18px rgba(30,143,255,.9));background:linear-gradient(180deg,#fff 0%,#8eeaff 30%,#248dff 72%,rgba(18,105,255,.05) 100%);clip-path:polygon(56% 0,100% 0,68% 37%,91% 37%,20% 100%,39% 53%,12% 53%);transform:skewX(-9deg);animation:bolt-flash 9.5s infinite}
@@ -739,6 +738,14 @@ body>*:not(.storm-layer){position:relative;z-index:1}
  .value-item{box-shadow:0 10px 22px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06)!important}
 }
 @media(prefers-reduced-motion:reduce){.storm-layer:after,.storm-bolt,.hero-side:after,.value-item:after{animation:none!important}.storm-bolt{opacity:0!important}}
+
+  
+/* Restore native fixed overlays and keep decorative layers click-through */
+.floating-player{position:fixed!important;z-index:9999!important}
+.modal{position:fixed!important;z-index:10000!important}
+.storm-layer,.storm-layer *{pointer-events:none!important}
+.card:before,.card:after,.value-item:after,.social-section:before{pointer-events:none!important}
+.music-btn,.fp-btn,.fp-seek,.card{pointer-events:auto}
 
   </style>
 </head>
