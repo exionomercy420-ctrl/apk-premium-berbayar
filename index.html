@@ -1325,6 +1325,10 @@ footer#cara-order{padding-top:22px!important}
 @media(max-width:760px){.pb-discovery-section{width:calc(100% - 26px);margin:17px auto 22px;padding:17px 13px;border-radius:18px}.pb-discovery-heading h2{font-size:18px}.pb-discovery-heading p{max-width:235px;font-size:9px;line-height:1.5}.pb-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pb-mini-card{gap:8px;padding:9px}.pb-mini-icon,.pb-mini-card img{width:34px;height:34px;border-radius:10px}.pb-mini-card strong{font-size:10px}.pb-mini-card small{font-size:7px}.pb-toast{bottom:calc(74px + env(safe-area-inset-bottom));font-size:10px}}
 @media(prefers-reduced-motion:reduce){.pb-mini-card,.pb-toast{transition:none}}
 
+
+/* PB STORE V9.1: use actual catalog artwork in recommendation cards */
+.pb-mini-card .pb-recommend-image{display:block;width:42px;height:42px;flex:none;object-fit:contain;padding:6px;border:1px solid rgba(114,190,238,.16);border-radius:12px;background:linear-gradient(145deg,rgba(24,62,94,.9),rgba(7,27,47,.95));box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@media(max-width:760px){.pb-mini-card .pb-recommend-image{width:36px;height:36px;padding:5px;border-radius:10px}}
 </style>
 </head>
 <body>
@@ -1513,7 +1517,7 @@ footer#cara-order{padding-top:22px!important}
   <div class="pb-mini-grid" id="pbRecentGrid"></div>
 </section>
 <section class="pb-discovery-section pb-recommend-section" id="pbRecommendSection" aria-label="Rekomendasi aplikasi">
-  <div class="pb-discovery-heading"><div><span class="pb-discovery-kicker">CURATED FOR YOU</span><h2>Pilihan populer</h2><p>Beberapa aplikasi favorit yang sering dicari pelanggan.</p></div><span class="pb-feature-tag">PB PICKS</span></div>
+  <div class="pb-discovery-heading"><div><span class="pb-discovery-kicker">CURATED FOR YOU</span><h2>Pilihan populer</h2><p>Rekomendasi aplikasi pilihan dari PB Store.</p></div><span class="pb-feature-tag">PB PICKS</span></div>
   <div class="pb-mini-grid" id="pbRecommendGrid">
     <button type="button" class="pb-mini-card" data-recommend-app="Spotify"><span class="pb-mini-icon">♫</span><span><strong>Spotify</strong><small>Music &amp; Audio</small></span><b>↗</b></button>
     <button type="button" class="pb-mini-card" data-recommend-app="Netflix"><span class="pb-mini-icon">N</span><span><strong>Netflix</strong><small>Film &amp; Series</small></span><b>↗</b></button>
@@ -2173,8 +2177,19 @@ document.getElementById("pbClearRecent")?.addEventListener("click",()=>{
  pbRecentApps=[];renderPBRecent();showPBToast("Riwayat aplikasi berhasil dihapus");
 });
 document.querySelectorAll("[data-recommend-app]").forEach(button=>{
+ const name=button.dataset.recommendApp;
+ const source=catalogCards.find(item=>item.dataset.app===name);
+ const sourceImage=source?.querySelector("img");
+ const icon=button.querySelector(".pb-mini-icon");
+ if(sourceImage&&icon){
+  const logo=sourceImage.cloneNode(false);
+  logo.className="pb-recommend-image";
+  logo.removeAttribute("id");
+  logo.alt=name+" logo";
+  logo.loading="lazy";
+  icon.replaceWith(logo);
+ }
  button.addEventListener("click",()=>{
-  const name=button.dataset.recommendApp;
   const card=catalogCards.find(item=>item.dataset.app===name);
   if(card){card.click();document.getElementById("catalog")?.scrollIntoView({behavior:"smooth",block:"start"});}
  });
