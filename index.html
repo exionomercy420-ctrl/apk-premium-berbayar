@@ -1265,6 +1265,29 @@ footer#cara-order{padding-top:22px!important}
 }
 @media(prefers-reduced-motion:reduce){.contact-channel,.testimonial-link{transition:none!important}}
 
+
+/* PB STORE V7 stability and discovery controls */
+#searchInput{padding-right:94px!important}
+.clear-search-btn{position:absolute;right:52px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border:1px solid rgba(122,184,232,.22);border-radius:9px;background:rgba(79,126,170,.14);color:#cceaff;font-size:20px;line-height:1;cursor:pointer}
+.clear-search-btn[hidden]{display:none!important}
+.catalog-live-summary{display:block;margin-top:4px;color:#8caac7;font-size:9px;font-weight:550;letter-spacing:.2px}
+.catalog-status-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.status-chip{display:inline-flex;align-items:center;gap:7px;min-height:33px;padding:7px 11px;border:1px solid rgba(105,169,220,.18);border-radius:999px;background:rgba(13,35,59,.76);color:#a9c1da;font-size:10px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.status-chip span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:rgba(91,164,218,.13);color:#9bdcff;font-size:9px}
+.status-chip.is-active{border-color:rgba(56,182,255,.55);background:rgba(24,111,174,.22);color:#e5f6ff;box-shadow:0 0 15px rgba(31,148,230,.08)}
+.status-chip.favorites-filter.is-active{border-color:rgba(255,117,160,.5);background:rgba(177,49,94,.16);color:#ffd8e5}
+.grid .card[hidden]{display:none!important}
+.grid .card{cursor:pointer}
+.grid .card:focus-visible{outline:2px solid #59c5ff;outline-offset:3px}
+.card-favorite{position:absolute;z-index:3;top:9px;right:9px;display:grid;place-items:center;width:29px;height:29px;border:1px solid rgba(136,190,231,.2);border-radius:10px;background:rgba(4,19,34,.78);color:#b8d3eb;font-size:18px;line-height:1;cursor:pointer;backdrop-filter:blur(8px)}
+.card-favorite.is-favorite{border-color:rgba(255,120,165,.42);background:rgba(120,31,68,.35);color:#ff83ad}
+.catalog-empty{width:min(calc(100% - 44px),1120px);margin:4px auto 26px;padding:30px 18px;border:1px dashed rgba(103,174,228,.24);border-radius:18px;background:rgba(8,27,47,.6);text-align:center;color:#dcefff}
+.catalog-empty strong,.catalog-empty span{display:block}
+.catalog-empty strong{font-size:14px;margin-bottom:6px}
+.catalog-empty span{font-size:11px;color:#91abc5}
+@media(max-width:760px){.catalog-status-filters{gap:6px}.status-chip{min-height:32px;padding:6px 9px;font-size:9px}.catalog-live-summary{font-size:8px}.card-favorite{top:7px;right:7px;width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.status-chip{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1321,16 +1344,23 @@ footer#cara-order{padding-top:22px!important}
 <div class="search-container">
   <div class="search-box">
     <span class="search-icon">🔍</span>
-    <button id="musicBtn" class="music-btn">🎵</button>
-    <input type="text" id="searchInput" placeholder="Cari aplikasi..." />
+    <input type="text" id="searchInput" placeholder="Cari aplikasi..." aria-label="Cari aplikasi" autocomplete="off" />
+    <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Hapus pencarian" hidden>×</button>
+    <button type="button" id="musicBtn" class="music-btn" aria-label="Buka pemutar musik" title="Buka musik">🎵</button>
   </div>
 </div>
 
 
 <section class="catalog-tools" aria-label="Filter katalog aplikasi">
   <div class="catalog-tools-top">
-    <div><span class="tools-kicker">TEMUKAN LEBIH CEPAT</span><strong>Jelajahi berdasarkan kategori</strong></div>
-    <span class="catalog-result-count" id="catalogResultCount">30 aplikasi</span>
+    <div><span class="tools-kicker">TEMUKAN LEBIH CEPAT</span><strong>Jelajahi berdasarkan kategori</strong><small class="catalog-live-summary" id="catalogLiveSummary">30 tersedia · 18 segera hadir</small></div>
+    <span class="catalog-result-count" id="catalogResultCount">48 aplikasi</span>
+  </div>
+  <div class="catalog-status-filters" id="catalogStatusFilters" role="group" aria-label="Filter status aplikasi">
+    <button type="button" class="status-chip is-active" data-status="all" aria-pressed="true">Semua <span id="statusAllCount">48</span></button>
+    <button type="button" class="status-chip" data-status="available" aria-pressed="false">Tersedia <span id="statusAvailableCount">30</span></button>
+    <button type="button" class="status-chip" data-status="coming" aria-pressed="false">Coming Soon <span id="statusComingCount">18</span></button>
+    <button type="button" class="status-chip favorites-filter" id="favoritesFilter" aria-pressed="false">♡ Favorit <span id="favoriteCount">0</span></button>
   </div>
   <div class="category-filters" id="categoryFilters" role="group" aria-label="Filter kategori">
     <button type="button" class="category-chip is-active" data-filter="all">Semua aplikasi</button>
@@ -1378,7 +1408,7 @@ footer#cara-order{padding-top:22px!important}
 
 <section class="catalog-heading" id="catalog">
     <div><span class="section-kicker">EXPLORE CATALOG</span><h2>Pilih aplikasi favoritmu</h2><p>Temukan layanan yang kamu butuhkan.</p></div>
-    <div class="catalog-count"><strong>30</strong><span>APLIKASI<br>TERSEDIA</span></div>
+    <div class="catalog-count"><strong>48</strong><span>APLIKASI<br>TOTAL KATALOG</span></div>
   </section>
   <div class="grid">
     <!-- Semua card aplikasi (sesuai file asli) -->
@@ -1791,71 +1821,126 @@ footer#cara-order{padding-top:22px!important}
         closePopupAndReset();
       }
     });
-    // PB STORE V6: kategori katalog + pencarian terpadu
+    // PB STORE V7: stable catalog filters, favorites and image fallbacks
 const searchInput = document.getElementById("searchInput");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
 const categoryFilters = document.getElementById("categoryFilters");
+const statusFilters = document.getElementById("catalogStatusFilters");
 const catalogResultCount = document.getElementById("catalogResultCount");
-const appCategoryMap = {
-  "Meitu":"editing","Youku":"streaming","Spotify":"music","Wink":"editing","WeTV":"streaming",
-  "Bstation":"streaming","Disney":"streaming","ChatGPT":"productivity","Getcontact":"utility",
-  "Alight Motion":"editing","Canva":"editing","Remini":"editing","Capcut":"editing","DramaBox":"streaming",
-  "Vidio":"streaming","Loklok":"streaming","Netflix":"streaming","Viu":"streaming","YouTube":"streaming",
-  "Melolo":"streaming","Reelshort":"streaming","VSCO":"editing","Picsart":"editing","Iqiyi":"streaming",
-  "Ibis Paint X":"editing","Photoroom":"editing","Microsoft 365":"productivity","Express VPN":"utility",
-  "Lightroom":"editing","BeautyPlus":"editing"
-};
-let activeCategory = "all";
 const catalogCards = [...document.querySelectorAll(".grid .card")];
-catalogCards.forEach(card => {
-  const app = card.dataset.app || "";
-  card.dataset.category = appCategoryMap[app] || "utility";
-  const categoryLabels = {streaming:"STREAMING",editing:"FOTO & VIDEO",music:"MUSIK",productivity:"PRODUKTIVITAS & AI",utility:"TOOLS"};
-  if (!card.querySelector(".app-type")) {
-    const tag = document.createElement("span");
-    tag.className = "app-type";
-    tag.textContent = categoryLabels[card.dataset.category];
-    card.appendChild(tag);
-  }
+const appCategoryMap = {
+ "Meitu":"editing","Youku":"streaming","Spotify":"music","Wink":"editing","WeTV":"streaming",
+ "Bstation":"streaming","Disney":"streaming","ChatGPT":"productivity","Getcontact":"utility",
+ "Alight Motion":"editing","Canva":"editing","Remini":"editing","Capcut":"editing","DramaBox":"streaming",
+ "Vidio":"streaming","Loklok":"streaming","Netflix":"streaming","Viu":"streaming","YouTube":"streaming",
+ "Melolo":"streaming","Reelshort":"streaming","VSCO":"editing","Picsart":"editing","Iqiyi":"streaming",
+ "Ibis Paint X":"editing","Photoroom":"editing","Microsoft 365":"productivity","Express VPN":"utility",
+ "Lightroom":"editing","BeautyPlus":"editing","Google Gemini":"productivity","Claude":"productivity",
+ "Perplexity":"productivity","Prime Video":"streaming","Crunchyroll":"streaming","Duolingo Super":"productivity",
+ "Notion":"productivity","YouTube Music":"music","Deezer":"music","Grammarly":"productivity",
+ "Microsoft Copilot":"productivity","QuillBot":"productivity","Filmora":"editing","iCloud+":"utility",
+ "Google One":"utility","Tidal":"music","Viki":"streaming","Kaspersky":"utility"
+};
+const categoryLabels={streaming:"STREAMING",editing:"FOTO & VIDEO",music:"MUSIK",productivity:"PRODUKTIVITAS & AI",utility:"TOOLS"};
+let activeCategory="all", activeStatus="all", favoritesOnly=false;
+const FAVORITES_KEY="pbstore:favorites:v1";
+let favoriteApps=new Set();
+try { const saved=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]"); if(Array.isArray(saved)) favoriteApps=new Set(saved.filter(x=>typeof x==="string")); } catch(e) { favoriteApps=new Set(); }
+const soonCount=catalogCards.filter(card=>card.dataset.comingSoon==="true").length;
+const availableCount=catalogCards.length-soonCount;
+const countText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value)};
+countText("statusAllCount",catalogCards.length);
+countText("statusAvailableCount",availableCount);
+countText("statusComingCount",soonCount);
+const summary=document.getElementById("catalogLiveSummary");
+if(summary)summary.textContent=availableCount+" tersedia · "+soonCount+" segera hadir";
+const totalCounter=document.querySelector(".catalog-count strong");
+if(totalCounter)totalCounter.textContent=String(catalogCards.length);
+const valueHeadline=document.querySelector(".value-strip .value-item strong");
+if(valueHeadline)valueHeadline.textContent=catalogCards.length+" pilihan aplikasi";
+catalogCards.forEach(card=>{
+ const app=card.dataset.app||"";
+ const category=appCategoryMap[app]||"utility";
+ card.dataset.category=category;
+ const tag=document.createElement("span");
+ tag.className="app-type";tag.textContent=categoryLabels[category];card.appendChild(tag);
+ card.setAttribute("role","button");card.setAttribute("tabindex","0");
+ card.setAttribute("aria-label",(card.dataset.comingSoon==="true"?"Info "+app+", segera hadir":"Pilih "+app));
+ const fav=document.createElement("button");
+ fav.type="button";fav.className="card-favorite";fav.setAttribute("aria-label","Tambah "+app+" ke favorit");
+ fav.setAttribute("aria-pressed",String(favoriteApps.has(app)));
+ fav.innerHTML=favoriteApps.has(app)?"♥":"♡";
+ if(favoriteApps.has(app))fav.classList.add("is-favorite");
+ fav.addEventListener("click",event=>{
+   event.stopPropagation();
+   if(favoriteApps.has(app))favoriteApps.delete(app);else favoriteApps.add(app);
+   try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...favoriteApps]));}catch(e){}
+   fav.classList.toggle("is-favorite",favoriteApps.has(app));
+   fav.setAttribute("aria-pressed",String(favoriteApps.has(app)));
+   fav.setAttribute("aria-label",(favoriteApps.has(app)?"Hapus ":"Tambah ")+app+" "+(favoriteApps.has(app)?"dari":"ke")+" favorit");
+   fav.innerHTML=favoriteApps.has(app)?"♥":"♡";
+   countText("favoriteCount",favoriteApps.size);filterCatalog();
+ });
+ card.appendChild(fav);
+ card.addEventListener("keydown",event=>{
+   if(event.target!==card)return;
+   if(event.key==="Enter"||event.key===" "){event.preventDefault();card.click();}
+ });
 });
+countText("favoriteCount",favoriteApps.size);
 function filterCatalog(){
-  const keyword = (searchInput.value || "").trim().toLowerCase();
-  let visible = 0;
-  catalogCards.forEach(card => {
-    const name = (card.dataset.app || "").toLowerCase();
-    const categoryMatch = activeCategory === "all" || card.dataset.category === activeCategory;
-    const searchMatch = name.includes(keyword);
-    const show = categoryMatch && searchMatch;
-    card.style.display = show ? "" : "none";
-    if(show) visible++;
-  });
-  catalogResultCount.textContent = visible + " aplikasi";
-  const totalCounter = document.querySelector(".catalog-count strong");
-  if (totalCounter) totalCounter.textContent = catalogCards.length;
-  let empty = document.getElementById("catalogEmptyState");
-  if(!visible){
-    if(!empty){
-      empty=document.createElement("div");
-      empty.id="catalogEmptyState";
-      empty.className="catalog-empty";
-      empty.innerHTML="<strong>Aplikasi tidak ditemukan</strong><span>Coba kata kunci atau kategori yang berbeda.</span>";
-      document.querySelector(".grid").after(empty);
-    }
-  }else if(empty){empty.remove();}
+ const keyword=(searchInput.value||"").trim().toLocaleLowerCase("id");
+ let visible=0;
+ catalogCards.forEach(card=>{
+  const app=card.dataset.app||"";
+  const categoryMatch=activeCategory==="all"||card.dataset.category===activeCategory;
+  const statusMatch=activeStatus==="all"||(activeStatus==="available"?card.dataset.comingSoon!=="true":card.dataset.comingSoon==="true");
+  const favoriteMatch=!favoritesOnly||favoriteApps.has(app);
+  const searchMatch=app.toLocaleLowerCase("id").includes(keyword);
+  const show=categoryMatch&&statusMatch&&favoriteMatch&&searchMatch;
+  card.hidden=!show;if(show)visible++;
+ });
+ catalogResultCount.textContent=visible+" dari "+catalogCards.length+" aplikasi";
+ clearSearchBtn.hidden=!(searchInput.value||"").length;
+ let empty=document.getElementById("catalogEmptyState");
+ if(!visible){
+  if(!empty){empty=document.createElement("div");empty.id="catalogEmptyState";empty.className="catalog-empty";empty.innerHTML="<strong>Tidak ada aplikasi yang cocok</strong><span>Ubah kategori, status, atau kata kunci pencarian.</span>";document.querySelector(".grid").after(empty);}
+ }else if(empty)empty.remove();
 }
 searchInput.addEventListener("input",filterCatalog);
-categoryFilters.querySelectorAll(".category-chip").forEach(button=>{
-  button.addEventListener("click",()=>{
-    activeCategory=button.dataset.filter;
-    categoryFilters.querySelectorAll(".category-chip").forEach(chip=>{
-      const selected=chip===button;
-      chip.classList.toggle("is-active",selected);
-      chip.setAttribute("aria-pressed",String(selected));
-    });
-    filterCatalog();
-  });
+clearSearchBtn.addEventListener("click",()=>{searchInput.value="";filterCatalog();searchInput.focus();});
+categoryFilters.querySelectorAll(".category-chip").forEach((button,index)=>{
+ button.setAttribute("aria-pressed",String(index===0));
+ button.addEventListener("click",()=>{
+  activeCategory=button.dataset.filter;
+  categoryFilters.querySelectorAll(".category-chip").forEach(chip=>{const selected=chip===button;chip.classList.toggle("is-active",selected);chip.setAttribute("aria-pressed",String(selected));});
+  filterCatalog();
+ });
 });
-categoryFilters.querySelectorAll(".category-chip").forEach((chip,i)=>chip.setAttribute("aria-pressed",String(i===0)));
+statusFilters.querySelectorAll(".status-chip[data-status]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  activeStatus=button.dataset.status;favoritesOnly=false;
+  statusFilters.querySelectorAll(".status-chip").forEach(chip=>{const selected=chip===button;chip.classList.toggle("is-active",selected);chip.setAttribute("aria-pressed",String(selected));});
+  const favFilter=document.getElementById("favoritesFilter");favFilter.classList.remove("is-active");favFilter.setAttribute("aria-pressed","false");
+  filterCatalog();
+ });
+});
+document.getElementById("favoritesFilter").addEventListener("click",event=>{
+ favoritesOnly=!favoritesOnly;activeStatus="all";
+ statusFilters.querySelectorAll(".status-chip[data-status]").forEach(chip=>{const selected=chip.dataset.status==="all";chip.classList.toggle("is-active",selected);chip.setAttribute("aria-pressed",String(selected));});
+ event.currentTarget.classList.toggle("is-active",favoritesOnly);event.currentTarget.setAttribute("aria-pressed",String(favoritesOnly));filterCatalog();
+});
 filterCatalog();
+// Broken artwork gets a deterministic local SVG fallback, including failures that happened before this script ran.
+function applyImageFallback(img){
+ if(!(img instanceof HTMLImageElement)||img.dataset.fallbackApplied==="true")return;
+ img.dataset.fallbackApplied="true";
+ const label=(img.alt||"PB").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"PB";
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123f68"/><stop offset="1" stop-color="#071a30"/></linearGradient></defs><rect width="128" height="128" rx="26" fill="url(#b)"/><circle cx="100" cy="25" r="35" fill="#168be0" opacity=".18"/><text x="64" y="77" fill="#8bd7ff" font-family="Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle">'+label+'</text><path d="M28 99h72" stroke="#2caaff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>';
+ img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+document.addEventListener("error",event=>applyImageFallback(event.target),true);
+document.querySelectorAll("img").forEach(img=>{if(img.complete&&img.naturalWidth===0)applyImageFallback(img);});
 // === PB STORE MP3 PLAYER ===
 const musicBtn=document.getElementById("musicBtn");
 const floatingPlayer=document.getElementById("floatingPlayer");
