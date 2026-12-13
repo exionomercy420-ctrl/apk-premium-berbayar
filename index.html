@@ -1301,6 +1301,30 @@ footer#cara-order{padding-top:22px!important}
 @media(max-width:600px){.pb-quick-actions{right:13px;bottom:calc(14px + env(safe-area-inset-bottom));gap:8px}.pb-quick-actions a{min-height:43px;padding:0 13px;font-size:10px}.pb-backtop{width:42px;min-height:42px!important}.pb-quick-wa svg{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.pb-quick-actions a,.pb-quick-actions button{transition:none}}
 
+
+/* PB STORE V9: premium discovery and feedback */
+.pb-discovery-section{width:min(calc(100% - 40px),1120px);margin:24px auto 30px;padding:22px;border:1px solid rgba(100,174,226,.16);border-radius:22px;background:linear-gradient(135deg,rgba(9,31,53,.88),rgba(5,19,35,.78));box-shadow:0 14px 40px rgba(0,0,0,.14)}
+.pb-discovery-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;text-align:left}
+.pb-discovery-kicker{display:block;margin-bottom:6px;color:#63c5ff;font-size:8px;font-weight:900;letter-spacing:1.8px}
+.pb-discovery-heading h2{margin:0;color:#edf7ff;font-size:21px;font-weight:850;letter-spacing:-.45px}
+.pb-discovery-heading p{margin:5px 0 0;color:#8faac5;font-size:10px}
+.pb-feature-tag{padding:7px 10px;border:1px solid rgba(87,185,255,.25);border-radius:999px;background:rgba(34,139,213,.1);color:#9bddff;font-size:8px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.pb-clear-recent{padding:8px 11px;border:1px solid rgba(124,173,215,.2);border-radius:10px;background:rgba(18,48,76,.55);color:#a9c8e4;font-size:9px;font-weight:750;cursor:pointer}
+.pb-mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pb-mini-card{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid rgba(106,170,220,.15);border-radius:15px;background:linear-gradient(145deg,rgba(18,48,76,.72),rgba(8,26,46,.8));color:#eaf6ff;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.pb-mini-card:hover{transform:translateY(-2px);border-color:rgba(85,190,255,.42);background:rgba(19,59,91,.88)}
+.pb-mini-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#1769a6,#0a2b4a);color:#c7edff;font-size:17px;font-weight:900;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.pb-mini-card>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.pb-mini-card strong{overflow:hidden;color:#eaf6ff;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.pb-mini-card small{color:#8ba9c5;font-size:8px}
+.pb-mini-card>b{margin-left:auto;color:#69caff;font-size:15px}
+.pb-mini-card img{width:39px;height:39px;flex:none;object-fit:cover;border-radius:11px}
+.pb-toast{position:fixed;left:50%;bottom:25px;z-index:90;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);padding:11px 16px;border:1px solid rgba(111,202,255,.3);border-radius:13px;background:rgba(5,23,41,.96);color:#e9f7ff;box-shadow:0 12px 38px rgba(0,0,0,.38);font-size:11px;font-weight:750;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none;backdrop-filter:blur(16px)}
+.pb-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.pb-toast-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(36,176,125,.18);color:#72e0b3;font-size:12px}
+@media(max-width:760px){.pb-discovery-section{width:calc(100% - 26px);margin:17px auto 22px;padding:17px 13px;border-radius:18px}.pb-discovery-heading h2{font-size:18px}.pb-discovery-heading p{max-width:235px;font-size:9px;line-height:1.5}.pb-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pb-mini-card{gap:8px;padding:9px}.pb-mini-icon,.pb-mini-card img{width:34px;height:34px;border-radius:10px}.pb-mini-card strong{font-size:10px}.pb-mini-card small{font-size:7px}.pb-toast{bottom:calc(74px + env(safe-area-inset-bottom));font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pb-mini-card,.pb-toast{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1482,6 +1506,22 @@ footer#cara-order{padding-top:22px!important}
   </div>
 
  
+
+
+<section class="pb-discovery-section" id="pbRecentSection" aria-label="Aplikasi terakhir dilihat" hidden>
+  <div class="pb-discovery-heading"><div><span class="pb-discovery-kicker">YOUR RECENT ACTIVITY</span><h2>Baru dilihat</h2><p>Lanjutkan melihat aplikasi yang sebelumnya kamu buka.</p></div><button type="button" class="pb-clear-recent" id="pbClearRecent">Hapus riwayat</button></div>
+  <div class="pb-mini-grid" id="pbRecentGrid"></div>
+</section>
+<section class="pb-discovery-section pb-recommend-section" id="pbRecommendSection" aria-label="Rekomendasi aplikasi">
+  <div class="pb-discovery-heading"><div><span class="pb-discovery-kicker">CURATED FOR YOU</span><h2>Pilihan populer</h2><p>Beberapa aplikasi favorit yang sering dicari pelanggan.</p></div><span class="pb-feature-tag">PB PICKS</span></div>
+  <div class="pb-mini-grid" id="pbRecommendGrid">
+    <button type="button" class="pb-mini-card" data-recommend-app="Spotify"><span class="pb-mini-icon">♫</span><span><strong>Spotify</strong><small>Music &amp; Audio</small></span><b>↗</b></button>
+    <button type="button" class="pb-mini-card" data-recommend-app="Netflix"><span class="pb-mini-icon">N</span><span><strong>Netflix</strong><small>Film &amp; Series</small></span><b>↗</b></button>
+    <button type="button" class="pb-mini-card" data-recommend-app="Canva"><span class="pb-mini-icon">C</span><span><strong>Canva</strong><small>Design &amp; Creative</small></span><b>↗</b></button>
+    <button type="button" class="pb-mini-card" data-recommend-app="ChatGPT"><span class="pb-mini-icon">✳</span><span><strong>ChatGPT</strong><small>AI Assistant</small></span><b>↗</b></button>
+  </div>
+</section>
+<div class="pb-toast" id="pbToast" role="status" aria-live="polite" aria-atomic="true"><span class="pb-toast-mark">✓</span><span id="pbToastMessage">Tersimpan</span></div>
 
 <section class="faq-section" id="faq" aria-label="Pertanyaan umum">
   <div class="faq-heading"><span class="section-kicker">QUICK ANSWERS</span><h2>Pertanyaan yang sering ditanyakan</h2><p>Informasi singkat sebelum kamu melakukan pemesanan.</p></div>
@@ -1768,6 +1808,8 @@ footer#cara-order{padding-top:22px!important}
           return;
         }
         selectedApp = card.dataset.app || '';
+        addPBRecent(selectedApp);
+        showPBToast(selectedApp+" dibuka");
         popupTitle.textContent = selectedApp;
         hargaList.innerHTML = '';
         resetSelection();
@@ -1784,6 +1826,7 @@ footer#cara-order{padding-top:22px!important}
               div.classList.add('active');
               selectedHarga = h;
               updateReserveState();
+              showPBToast("Paket "+h+" dipilih");
             });
             hargaList.appendChild(div);
           });
@@ -1802,6 +1845,7 @@ footer#cara-order{padding-top:22px!important}
             pbtn.classList.add('active');
             selectedPay = pbtn.dataset.pay;
             updateReserveState();
+            showPBToast("Pembayaran "+selectedPay+" dipilih");
           };
         });
 
@@ -1902,6 +1946,7 @@ catalogCards.forEach(card=>{
    fav.setAttribute("aria-label",(favoriteApps.has(app)?"Hapus ":"Tambah ")+app+" "+(favoriteApps.has(app)?"dari":"ke")+" favorit");
    fav.innerHTML=favoriteApps.has(app)?"♥":"♡";
    countText("favoriteCount",favoriteApps.size);filterCatalog();
+   showPBToast(favoriteApps.has(app)?app+" ditambahkan ke favorit":app+" dihapus dari favorit");
  });
  card.appendChild(fav);
  card.addEventListener("keydown",event=>{
@@ -2084,6 +2129,57 @@ if(mobileMenuToggle&&mobileHeader){
   }));
 }
 
+
+
+/* PB STORE V9: recent activity, quick picks and premium toast feedback */
+const PB_RECENT_KEY="pbstore:recent:v1";
+let pbRecentApps=[];
+try{const saved=JSON.parse(localStorage.getItem(PB_RECENT_KEY)||"[]");if(Array.isArray(saved))pbRecentApps=saved.filter(x=>typeof x==="string").slice(0,6);}catch(e){pbRecentApps=[];}
+const pbRecentSection=document.getElementById("pbRecentSection");
+const pbRecentGrid=document.getElementById("pbRecentGrid");
+const pbToast=document.getElementById("pbToast");
+const pbToastMessage=document.getElementById("pbToastMessage");
+let pbToastTimer;
+function showPBToast(message){
+ if(!pbToast||!pbToastMessage)return;
+ pbToastMessage.textContent=message;
+ pbToast.classList.add("is-visible");
+ clearTimeout(pbToastTimer);
+ pbToastTimer=setTimeout(()=>pbToast.classList.remove("is-visible"),2200);
+}
+function renderPBRecent(){
+ if(!pbRecentSection||!pbRecentGrid)return;
+ pbRecentApps=pbRecentApps.filter(name=>catalogCards.some(card=>card.dataset.app===name)).slice(0,6);
+ pbRecentGrid.replaceChildren();
+ pbRecentApps.forEach(name=>{
+  const source=catalogCards.find(card=>card.dataset.app===name);
+  if(!source)return;
+  const button=document.createElement("button");button.type="button";button.className="pb-mini-card";
+  const img=source.querySelector("img");
+  if(img){const icon=img.cloneNode(false);icon.removeAttribute("id");icon.alt="";icon.loading="lazy";button.appendChild(icon);}
+  const info=document.createElement("span");const title=document.createElement("strong");title.textContent=name;
+  const sub=document.createElement("small");sub.textContent=source.dataset.comingSoon==="true"?"Segera hadir":"Lihat pilihan paket";
+  info.append(title,sub);const arrow=document.createElement("b");arrow.textContent="↗";button.append(info,arrow);
+  button.addEventListener("click",()=>source.click());pbRecentGrid.appendChild(button);
+ });
+ pbRecentSection.hidden=pbRecentApps.length===0;
+ try{localStorage.setItem(PB_RECENT_KEY,JSON.stringify(pbRecentApps));}catch(e){}
+}
+function addPBRecent(name){
+ pbRecentApps=[name,...pbRecentApps.filter(item=>item!==name)].slice(0,6);
+ renderPBRecent();
+}
+document.getElementById("pbClearRecent")?.addEventListener("click",()=>{
+ pbRecentApps=[];renderPBRecent();showPBToast("Riwayat aplikasi berhasil dihapus");
+});
+document.querySelectorAll("[data-recommend-app]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const name=button.dataset.recommendApp;
+  const card=catalogCards.find(item=>item.dataset.app===name);
+  if(card){card.click();document.getElementById("catalog")?.scrollIntoView({behavior:"smooth",block:"start"});}
+ });
+});
+renderPBRecent();
 
     // PB STORE V8: quick support and accessible back-to-top control
     const pbBackTop=document.getElementById("pbBackTop");
