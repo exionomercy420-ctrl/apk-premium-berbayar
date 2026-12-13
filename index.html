@@ -1161,6 +1161,45 @@ footer#cara-order{padding-top:22px!important}
  .fp-btn.music-main-control{width:46px!important;height:46px!important}
 }
 @media(prefers-reduced-motion:reduce){.fp-btn,.mp3-player{transition:none!important}}
+
+/* PB STORE V6 — marketplace hierarchy, category discovery and FAQ */
+.catalog-tools,.faq-section{width:min(calc(100% - 40px),1120px);margin:0 auto 26px}
+.catalog-tools{padding:18px 20px 15px;border:1px solid rgba(87,174,255,.17);border-radius:20px;background:linear-gradient(135deg,rgba(13,37,66,.88),rgba(7,23,43,.92));box-shadow:0 14px 35px rgba(0,0,0,.16)}
+.catalog-tools-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;text-align:left}
+.catalog-tools-top>div{display:grid;gap:4px}
+.tools-kicker{color:#68c5ff;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.catalog-tools-top strong{color:#f2f8ff;font-size:15px}
+.catalog-result-count{flex:none;padding:7px 10px;border:1px solid rgba(70,174,255,.2);border-radius:999px;background:rgba(27,115,190,.12);color:#a8dfff;font-size:10px;font-weight:800}
+.category-filters{display:flex;gap:8px;flex-wrap:wrap}
+.category-chip{min-height:36px;padding:8px 13px;border:1px solid rgba(128,174,218,.16);border-radius:999px;background:rgba(255,255,255,.035);color:#b8cce2!important;font:700 11px/1.2 inherit;cursor:pointer;transition:all .18s ease}
+.category-chip:hover{border-color:rgba(56,182,255,.5);background:rgba(56,182,255,.1);color:#fff!important}
+.category-chip.is-active{border-color:rgba(80,194,255,.7);background:linear-gradient(110deg,#087bff,#27b8ed);color:#03182d!important;box-shadow:0 5px 16px rgba(8,123,255,.2)}
+.catalog-filter-hint{margin:11px 0 0;color:#809ab7!important;font-size:10px;text-align:left}
+.card[data-featured="true"]::after{content:"POPULER";position:absolute;top:9px;right:8px;padding:4px 6px;border:1px solid rgba(97,202,255,.2);border-radius:6px;background:rgba(5,91,157,.78);color:#d9f3ff;font-size:7px;font-weight:900;letter-spacing:.7px}
+.catalog-empty{width:min(calc(100% - 40px),1120px);margin:0 auto 30px;padding:34px 18px;border:1px dashed rgba(94,173,235,.28);border-radius:18px;background:rgba(10,30,52,.7);display:grid;gap:7px;text-align:center}
+.catalog-empty strong{color:#eaf6ff;font-size:15px}.catalog-empty span{color:#8ea9c7;font-size:12px}
+.faq-section{margin-top:34px;margin-bottom:32px;padding:26px 24px;border:1px solid rgba(87,174,255,.16);border-radius:22px;background:linear-gradient(145deg,rgba(13,35,62,.94),rgba(7,20,38,.94));box-shadow:0 18px 42px rgba(0,0,0,.18)}
+.faq-heading{text-align:left;margin-bottom:17px}.faq-heading h2{margin:7px 0;color:#f2f8ff;font-size:clamp(20px,3vw,27px)}.faq-heading p{margin:0;color:#91a9c5;font-size:12px}
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.faq-item{align-self:start;border:1px solid rgba(119,171,219,.14);border-radius:13px;background:rgba(4,17,32,.45);text-align:left;overflow:hidden}
+.faq-item summary{position:relative;padding:15px 40px 15px 15px;color:#e8f4ff;font-size:12px;font-weight:750;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#65caff;font-size:19px;font-weight:500}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{margin:0;padding:0 15px 15px;color:#9db3cc;font-size:11px;line-height:1.75}
+@media(max-width:650px){
+ .catalog-tools,.faq-section{width:calc(100% - 26px);border-radius:17px}
+ .catalog-tools{padding:15px 13px 13px;margin-bottom:20px}
+ .catalog-tools-top strong{font-size:13px}.catalog-result-count{font-size:9px;padding:6px 8px}
+ .category-filters{gap:7px}
+ .category-chip{min-height:34px;padding:8px 10px;font-size:10px}
+ .faq-section{padding:20px 14px;margin-top:25px}
+ .faq-list{grid-template-columns:1fr;gap:8px}
+ .faq-item summary{padding:14px 38px 14px 13px;font-size:11px}
+ .faq-item p{padding:0 13px 13px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.category-chip{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1221,6 +1260,23 @@ footer#cara-order{padding-top:22px!important}
     <input type="text" id="searchInput" placeholder="Cari aplikasi..." />
   </div>
 </div>
+
+
+<section class="catalog-tools" aria-label="Filter katalog aplikasi">
+  <div class="catalog-tools-top">
+    <div><span class="tools-kicker">TEMUKAN LEBIH CEPAT</span><strong>Jelajahi berdasarkan kategori</strong></div>
+    <span class="catalog-result-count" id="catalogResultCount">48 aplikasi</span>
+  </div>
+  <div class="category-filters" id="categoryFilters" role="group" aria-label="Filter kategori">
+    <button type="button" class="category-chip is-active" data-filter="all">Semua aplikasi</button>
+    <button type="button" class="category-chip" data-filter="streaming">Streaming</button>
+    <button type="button" class="category-chip" data-filter="editing">Foto &amp; Video</button>
+    <button type="button" class="category-chip" data-filter="music">Musik</button>
+    <button type="button" class="category-chip" data-filter="productivity">Produktivitas &amp; AI</button>
+    <button type="button" class="category-chip" data-filter="utility">Tools</button>
+  </div>
+  <p class="catalog-filter-hint">Pilih kategori atau gunakan kolom pencarian untuk menemukan aplikasi.</p>
+</section>
 
 <!-- PB STORE MP3 PLAYER -->
 <section id="floatingPlayer" class="floating-player mp3-player" aria-label="Pemutar musik PB Store">
@@ -1318,6 +1374,17 @@ footer#cara-order{padding-top:22px!important}
   </div>
 
  
+
+<section class="faq-section" id="faq" aria-label="Pertanyaan umum">
+  <div class="faq-heading"><span class="section-kicker">QUICK ANSWERS</span><h2>Pertanyaan yang sering ditanyakan</h2><p>Informasi singkat sebelum kamu melakukan pemesanan.</p></div>
+  <div class="faq-list">
+    <details class="faq-item"><summary>Bagaimana cara melakukan pemesanan?</summary><p>Pilih aplikasi dan paket yang tersedia, pilih metode pembayaran, lalu tekan Reservasi Sekarang. Detail pesanan akan diteruskan ke admin melalui WhatsApp.</p></details>
+    <details class="faq-item"><summary>Apakah stok dan harga selalu tersedia?</summary><p>Ketersediaan stok dan harga dapat berubah. Konfirmasikan kembali kepada admin sebelum melakukan pembayaran.</p></details>
+    <details class="faq-item"><summary>Apa perbedaan akun sharing dan private?</summary><p>Akun sharing digunakan bersama sesuai batas perangkat atau profil dari paket. Akun private disediakan untuk penggunaan pribadi. Baca keterangan paket dan tanyakan detailnya kepada admin sebelum order.</p></details>
+    <details class="faq-item"><summary>Kapan saya harus melakukan pembayaran?</summary><p>Lakukan pembayaran setelah admin mengonfirmasi ketersediaan, detail paket, nominal, dan instruksi pembayaran.</p></details>
+  </div>
+</section>
+
 <section class="info-panel" aria-label="Informasi PB Store">
   <div>
     <span class="info-eyebrow">A LITTLE NOTE FROM PB STORE</span>
@@ -1643,22 +1710,63 @@ footer#cara-order{padding-top:22px!important}
         closePopupAndReset();
       }
     });
-    // SEARCH FILTER
+    // PB STORE V6: kategori katalog + pencarian terpadu
 const searchInput = document.getElementById("searchInput");
-
-searchInput.addEventListener("keyup", function () {
-  const keyword = searchInput.value.toLowerCase();
-  const cards = document.querySelectorAll(".card");
-
-  cards.forEach(card => {
-    const appName = card.dataset.app.toLowerCase();
-    if (appName.includes(keyword)) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
+const categoryFilters = document.getElementById("categoryFilters");
+const catalogResultCount = document.getElementById("catalogResultCount");
+const appCategoryMap = {
+  "Meitu":"editing","Youku":"streaming","Spotify":"music","Wink":"editing","WeTV":"streaming",
+  "Bstation":"streaming","Disney":"streaming","ChatGPT":"productivity","Getcontact":"utility",
+  "Alight Motion":"editing","Canva":"editing","Remini":"editing","Capcut":"editing","DramaBox":"streaming",
+  "Vidio":"streaming","Loklok":"streaming","Netflix":"streaming","Viu":"streaming","YouTube":"streaming",
+  "Melolo":"streaming","Reelshort":"streaming","VSCO":"editing","Picsart":"editing","Iqiyi":"streaming",
+  "Ibis Paint X":"editing","Photoroom":"editing","Microsoft 365":"productivity","Express VPN":"utility",
+  "Lightroom":"editing","BeautyPlus":"editing"
+};
+let activeCategory = "all";
+const catalogCards = [...document.querySelectorAll(".grid .card")];
+catalogCards.forEach(card => {
+  const app = card.dataset.app || "";
+  card.dataset.category = appCategoryMap[app] || "utility";
+  if (["Spotify","Netflix","Canva","ChatGPT"].includes(app)) card.dataset.featured = "true";
+});
+function filterCatalog(){
+  const keyword = (searchInput.value || "").trim().toLowerCase();
+  let visible = 0;
+  catalogCards.forEach(card => {
+    const name = (card.dataset.app || "").toLowerCase();
+    const categoryMatch = activeCategory === "all" || card.dataset.category === activeCategory;
+    const searchMatch = name.includes(keyword);
+    const show = categoryMatch && searchMatch;
+    card.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+  catalogResultCount.textContent = visible + (visible === 1 ? " aplikasi" : " aplikasi");
+  let empty = document.getElementById("catalogEmptyState");
+  if(!visible){
+    if(!empty){
+      empty=document.createElement("div");
+      empty.id="catalogEmptyState";
+      empty.className="catalog-empty";
+      empty.innerHTML="<strong>Aplikasi tidak ditemukan</strong><span>Coba kata kunci atau kategori yang berbeda.</span>";
+      document.querySelector(".grid").after(empty);
     }
+  }else if(empty){empty.remove();}
+}
+searchInput.addEventListener("input",filterCatalog);
+categoryFilters.querySelectorAll(".category-chip").forEach(button=>{
+  button.addEventListener("click",()=>{
+    activeCategory=button.dataset.filter;
+    categoryFilters.querySelectorAll(".category-chip").forEach(chip=>{
+      const selected=chip===button;
+      chip.classList.toggle("is-active",selected);
+      chip.setAttribute("aria-pressed",String(selected));
+    });
+    filterCatalog();
   });
 });
+categoryFilters.querySelectorAll(".category-chip").forEach((chip,i)=>chip.setAttribute("aria-pressed",String(i===0)));
+filterCatalog();
 // === PB STORE MP3 PLAYER ===
 const musicBtn=document.getElementById("musicBtn");
 const floatingPlayer=document.getElementById("floatingPlayer");
