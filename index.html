@@ -1175,7 +1175,7 @@ footer#cara-order{padding-top:22px!important}
 .category-chip:hover{border-color:rgba(56,182,255,.5);background:rgba(56,182,255,.1);color:#fff!important}
 .category-chip.is-active{border-color:rgba(80,194,255,.7);background:linear-gradient(110deg,#087bff,#27b8ed);color:#03182d!important;box-shadow:0 5px 16px rgba(8,123,255,.2)}
 .catalog-filter-hint{margin:11px 0 0;color:#809ab7!important;font-size:10px;text-align:left}
-.card[data-featured="true"]::after{content:"POPULER";position:absolute;top:9px;right:8px;padding:4px 6px;border:1px solid rgba(97,202,255,.2);border-radius:6px;background:rgba(5,91,157,.78);color:#d9f3ff;font-size:7px;font-weight:900;letter-spacing:.7px}
+
 .catalog-empty{width:min(calc(100% - 40px),1120px);margin:0 auto 30px;padding:34px 18px;border:1px dashed rgba(94,173,235,.28);border-radius:18px;background:rgba(10,30,52,.7);display:grid;gap:7px;text-align:center}
 .catalog-empty strong{color:#eaf6ff;font-size:15px}.catalog-empty span{color:#8ea9c7;font-size:12px}
 .faq-section{margin-top:34px;margin-bottom:32px;padding:26px 24px;border:1px solid rgba(87,174,255,.16);border-radius:22px;background:linear-gradient(145deg,rgba(13,35,62,.94),rgba(7,20,38,.94));box-shadow:0 18px 42px rgba(0,0,0,.18)}
@@ -1199,6 +1199,18 @@ footer#cara-order{padding-top:22px!important}
  .faq-item p{padding:0 13px 13px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.category-chip{transition:none}}
+
+
+/* V6.1 catalog card cleanup: no image overlays, clear category labels */
+.grid{max-width:1120px!important;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important;gap:16px!important;padding:18px 20px 30px!important}
+.grid .card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:146px;padding:17px 10px 13px!important;border:1px solid rgba(111,177,231,.16);border-radius:17px!important;background:linear-gradient(155deg,rgba(19,48,78,.96),rgba(8,25,45,.98))!important;box-shadow:0 9px 22px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.035)!important;overflow:hidden}
+.grid .card:hover{transform:translateY(-4px)!important;border-color:rgba(67,183,255,.48);background:linear-gradient(155deg,rgba(22,64,101,.98),rgba(8,30,53,.99))!important}
+.grid .card img{width:68px!important;height:68px!important;object-fit:contain!important;border-radius:15px!important;margin:0 auto 9px!important;background:transparent}
+.grid .card p{margin:0!important;color:#edf6ff!important;font-size:12px!important;font-weight:750;line-height:1.35;text-align:center}
+.grid .card .app-type{display:inline-flex;align-items:center;justify-content:center;margin-top:7px;padding:4px 7px;border:1px solid rgba(102,178,235,.16);border-radius:999px;background:rgba(71,151,215,.08);color:#8eb9df;font-size:7px;font-weight:850;letter-spacing:.55px;line-height:1.1;text-align:center}
+.catalog-count strong{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:14px 13px 24px!important}.grid .card{min-height:135px;padding:14px 7px 11px!important}.grid .card img{width:62px!important;height:62px!important}.grid .card p{font-size:11px!important}.grid .card .app-type{font-size:6px;margin-top:6px;padding:4px 5px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grid .card{min-height:138px}}
 
 </style>
 </head>
@@ -1265,7 +1277,7 @@ footer#cara-order{padding-top:22px!important}
 <section class="catalog-tools" aria-label="Filter katalog aplikasi">
   <div class="catalog-tools-top">
     <div><span class="tools-kicker">TEMUKAN LEBIH CEPAT</span><strong>Jelajahi berdasarkan kategori</strong></div>
-    <span class="catalog-result-count" id="catalogResultCount">48 aplikasi</span>
+    <span class="catalog-result-count" id="catalogResultCount">30 aplikasi</span>
   </div>
   <div class="category-filters" id="categoryFilters" role="group" aria-label="Filter kategori">
     <button type="button" class="category-chip is-active" data-filter="all">Semua aplikasi</button>
@@ -1313,7 +1325,7 @@ footer#cara-order{padding-top:22px!important}
 
 <section class="catalog-heading" id="catalog">
     <div><span class="section-kicker">EXPLORE CATALOG</span><h2>Pilih aplikasi favoritmu</h2><p>Temukan layanan yang kamu butuhkan.</p></div>
-    <div class="catalog-count"><strong>48</strong><span>APLIKASI<br>TERSEDIA</span></div>
+    <div class="catalog-count"><strong>30</strong><span>APLIKASI<br>TERSEDIA</span></div>
   </section>
   <div class="grid">
     <!-- Semua card aplikasi (sesuai file asli) -->
@@ -1728,7 +1740,13 @@ const catalogCards = [...document.querySelectorAll(".grid .card")];
 catalogCards.forEach(card => {
   const app = card.dataset.app || "";
   card.dataset.category = appCategoryMap[app] || "utility";
-  if (["Spotify","Netflix","Canva","ChatGPT"].includes(app)) card.dataset.featured = "true";
+  const categoryLabels = {streaming:"STREAMING",editing:"FOTO & VIDEO",music:"MUSIK",productivity:"PRODUKTIVITAS & AI",utility:"TOOLS"};
+  if (!card.querySelector(".app-type")) {
+    const tag = document.createElement("span");
+    tag.className = "app-type";
+    tag.textContent = categoryLabels[card.dataset.category];
+    card.appendChild(tag);
+  }
 });
 function filterCatalog(){
   const keyword = (searchInput.value || "").trim().toLowerCase();
@@ -1741,7 +1759,9 @@ function filterCatalog(){
     card.style.display = show ? "" : "none";
     if(show) visible++;
   });
-  catalogResultCount.textContent = visible + (visible === 1 ? " aplikasi" : " aplikasi");
+  catalogResultCount.textContent = visible + " aplikasi";
+  const totalCounter = document.querySelector(".catalog-count strong");
+  if (totalCounter) totalCounter.textContent = catalogCards.length;
   let empty = document.getElementById("catalogEmptyState");
   if(!visible){
     if(!empty){
